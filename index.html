@@ -3,51 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skate City | Skating Coach</title>
+<title>Falcon Skating Club | Skating Coach</title>
 <style>
     * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-  body { background:#0f172a; color:#ffffff; line-height:1.6; }
+  body { background:#14002B; color:#ffffff; line-height:1.6; }
   a { text-decoration:none; }
   nav {
     display:flex; justify-content:space-between; align-items:center;
-    padding:18px 6%; background:#020617; position:sticky; top:0; z-index:10;
+    padding:18px 6%; background:#0D001E; position:sticky; top:0; z-index:10;
   }
-  .logo { font-size:24px; font-weight:900; letter-spacing:1px; }
-  .logo span { color:#c8f31d; }
+  .logo-wrap { display:flex; align-items:center; gap:10px; }
+  .logo-mark { width:46px; height:46px; flex-shrink:0; object-fit:contain; border-radius:10px; background:#000; }
+  .logo { font-size:22px; font-weight:900; letter-spacing:1px; line-height:1; }
+  .logo span { color:#FFC400; display:block; font-size:12px; letter-spacing:3px; }
   nav a { color:#ffffff; margin-left:18px; font-size:15px; }
-  .hero { text-align:center; padding:70px 6% 60px; }
+  .hero { text-align:center; padding:70px 6% 60px; background: linear-gradient(rgba(13,0,30,.55), rgba(13,0,30,.85)), url("Images/falcon-1.png"); background-size:cover; background-position:center; background-repeat:no-repeat; }
+  .hero-logo { width:140px; height:auto; margin:0 auto 10px; display:block; }
+  .hero-tag { color:#FFC400; font-weight:900; letter-spacing:2px; font-size:13px; margin-bottom:6px; }
   .badge {
-    display:inline-block; background:#c8f31d; color:#020617;
+    display:inline-block; background:#FFC400; color:#14002B;
     padding:6px 14px; border-radius:30px; font-weight:bold; font-size:14px;
   }
-  h1 { font-size:56px; line-height:1.05; margin:18px 0 14px; text-transform:uppercase; }
-  h1 span { color:#c8f31d; }
-  .hero p { max-width:620px; margin:0 auto 26px; color:#cbd5e1; font-size:18px; }
+  h1 { font-size:56px; line-height:1.05; margin:18px 0 14px; text-transform:uppercase; text-shadow:0 3px 12px rgba(0,0,0,.7); }
+  h1 span { color:#FFC400; }
+  .hero p { max-width:620px; margin:0 auto 26px; color:#ffffff; font-size:18px; text-shadow:0 2px 8px rgba(0,0,0,.7); }
   .btn {
     display:inline-block; padding:14px 24px; border-radius:12px;
     font-weight:bold; margin:6px;
   }
-  .btn-main { background:#c8f31d; color:#020617; }
+  .btn-main { background:#FFC400; color:#14002B; }
   .btn-outline { border:2px solid #ffffff; color:#ffffff; }
   section { padding:55px 6%; max-width:1100px; margin:0 auto; }
   h2 { font-size:34px; margin-bottom:10px; text-transform:uppercase; }
-  .sub { color:#cbd5e1; margin-bottom:26px; }
+  .sub { color:#E9D5FF; margin-bottom:26px; }
   .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-  .card { background:#1e293b; padding:22px; border-radius:16px; }
-  .card h3 { color:#c8f31d; margin-bottom:8px; }
-  .card p { color:#cbd5e1; font-size:15px; }
+  .card { background:#2A0A5A; padding:22px; border-radius:16px; }
+  .card h3 { color:#FFC400; margin-bottom:8px; }
+  .card p { color:#E9D5FF; font-size:15px; }
   .price-box, .pay-box {
-    background:#ffffff; color:#020617; border-radius:20px; padding:30px;
+    background:#ffffff; color:#14002B; border-radius:20px; padding:30px;
   }
   .price { font-size:48px; font-weight:900; }
   .price small { font-size:18px; color:#475569; }
-  .pay-box { border:3px dashed #c8f31d; }
+  .pay-box { border:3px dashed #FFC400; }
   .pay-row {
     display:flex; justify-content:space-between; gap:16px;
     padding:14px 0; border-bottom:1px solid #e2e8f0;
   }
   .pay-row b { text-align:right; }
-  form { background:#1e293b; padding:26px; border-radius:20px; }
+  form { background:#2A0A5A; padding:26px; border-radius:20px; }
   label { display:block; margin:14px 0 6px; font-weight:bold; }
   input, select {
     width:100%; padding:14px; border:none; border-radius:10px; font-size:16px;
@@ -56,19 +60,21 @@
     width:100%; margin-top:20px; padding:16px; border:none; border-radius:12px;
     background:#22c55e; color:#ffffff; font-size:17px; font-weight:bold; cursor:pointer;
   }
-  /* GALLERY - new, same style as draft */
   .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .gallery-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px; cursor:pointer; border:2px solid #1e293b; display:block; }
-  .gallery-grid img:hover { border-color:#c8f31d; }
+  .gallery-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px; cursor:pointer; border:2px solid #2A0A5A; display:block; }
+  .gallery-grid img:hover { border-color:#800020; }
   #lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:50; align-items:center; justify-content:center; padding:20px; }
   #lightbox img { max-width:95vw; max-height:90vh; border-radius:16px; object-fit:contain; }
-  footer { text-align:center; padding:30px 6%; color:#94a3b8; background:#020617; }
+  footer { text-align:center; padding:30px 6%; color:#E9D5FF; background:#0D001E; }
+  footer img { width:80px; height:auto; margin-bottom:8px; }
   @media (max-width: 700px) {
     h1 { font-size:40px; }
     .grid { grid-template-columns:1fr 1fr; }
     .gallery-grid { grid-template-columns:1fr 1fr; }
     nav a { margin-left:10px; font-size:14px; }
     .btn { display:block; max-width:320px; margin:10px auto; }
+    .logo { font-size:18px; }
+    .hero-logo { width:110px; }
   }
   @media (max-width: 450px) {
     .grid { grid-template-columns:1fr; }
@@ -79,7 +85,11 @@
 <body>
 
 <nav>
-  <div class="logo">SKATE <span>CITY</span></div>
+  <div class="logo-wrap">
+    <!-- FALCON LOGO - real picture from Desktop -->
+    <img class="logo-mark" src="falcon-logo.jpg" alt="Falcon Skating Club logo">
+    <div class="logo">FALCON <span>SKATING CLUB</span></div>
+  </div>
   <div>
     <a href="#sessions">Sessions</a>
     <a href="#gallery">Gallery</a>
@@ -89,12 +99,14 @@
 </nav>
 
 <header class="hero">
+  <!-- FALCON LOGO - big version, real picture from Desktop -->
+  <img class="hero-logo" src="falcon-logo.jpg" alt="Falcon Skating Club logo">
+  <div class="hero-tag">TRAIN • COMPETE • CONQUER</div>
   <div class="badge">KES 1,500 PER SESSION</div>
-  <h1>Skate <span>City</span></h1>
-  <p>Learn to skate with a coach. Balance, stopping, turning and confidence, for beginners and improving skaters.</p>
+  <h1>Falcon skating <span>Club</span></h1>
+  <p>Strike Fast. Glide Fearless. Learn to skate with a coach. Balance, stopping, turning and confidence, for beginners and improving skaters.</p>
   <a class="btn btn-main" href="#book">Book a Session</a>
   <a class="btn btn-outline" href="#payment">Payment Details</a>
-  <!-- EDIT: change location and time below -->
   <p style="margin-top:22px; font-size:15px;">Location: [Add your skating spot] &nbsp;|&nbsp; Days: [e.g. Saturday and Sunday, 10am to 1pm]</p>
 </header>
 
@@ -109,7 +121,6 @@
   </div>
 </section>
 
-<!-- NEW: KEY SKATING PAGE SECTIONS - kept simple and professional -->
 <section id="details">
   <h2>Session Details</h2>
   <p class="sub">Everything you need to know before you come.</p>
@@ -121,19 +132,18 @@
   </div>
 </section>
 
-<!-- NEW: GALLERY SECTION -->
 <section id="gallery">
   <h2>Gallery</h2>
-  <p class="sub">Real sessions at Skate City. Tap any photo to view it big.</p>
+  <p class="sub">Real sessions at Falcon Skating Club. Tap any photo to view it big.</p>
   <div class="gallery-grid">
-    <img src="images/gallery-1.jpg" alt="Skate City session 1" onclick="openLightbox(this.src)">
-    <img src="images/gallery-2.jpg" alt="Skate City session 2" onclick="openLightbox(this.src)">
-    <img src="images/gallery-3.jpg" alt="Skate City session 3" onclick="openLightbox(this.src)">
-    <img src="images/gallery-4.jpg" alt="Skate City session 4" onclick="openLightbox(this.src)">
-    <img src="images/gallery-5.jpg" alt="Skate City session 5" onclick="openLightbox(this.src)">
-    <img src="images/gallery-6.jpg" alt="Skate City session 6" onclick="openLightbox(this.src)">
+    <img src="" alt="" onclick="openLightbox(this.src)">
+    <img src="" alt="" onclick="openLightbox(this.src)">
+    <img src="" alt="" onclick="openLightbox(this.src)">
+    <img src="" alt="" onclick="openLightbox(this.src)">
+    <img src="" alt="" onclick="openLightbox(this.src)">
+    <img src="" alt="" onclick="openLightbox(this.src)">
   </div>
-  <p class="sub" style="margin-top:16px;">To change photos later: replace the files in <b>public/images/</b> — keep the same names. No code change needed.</p>
+  <p class="sub" style="margin-top:16px;">To change photo.</p>
 </section>
 <div id="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src="" alt=""></div>
 
@@ -149,10 +159,9 @@
   <h2>Payment Details</h2>
   <p class="sub">Pay by M-Pesa, then send the screenshot on WhatsApp to confirm your booking.</p>
   <div class="pay-box">
-    <!-- EDIT: put your real payment details here -->
     <div class="pay-row"><span>Method</span><b>M-Pesa Till / Paybill / Send Money</b></div>
-    <div class="pay-row"><span>Number</span><b>[EDIT: 07XX XXX XXX]</b></div>
-    <div class="pay-row"><span>Name</span><b>[EDIT: Skate City]</b></div>
+    <div class="pay-row"><span>Number</span><b><div EDIT:="" 0758="" 605="" 854=""></div></b></div>
+    <div class="pay-row"><span>Name</span><b>[EDIT: Falcon Skating Club]</b></div>
     <div class="pay-row"><span>Amount</span><b>KES 1,500</b></div>
     <div class="pay-row" style="border:none;"><span>After paying</span><b>Send screenshot on WhatsApp</b></div>
   </div>
@@ -177,19 +186,19 @@
 </section>
 
 <footer>
-  <b>SKATE CITY</b><br>
-  Coach led skating sessions. KES 1,500 per session.
+  <img src="falcon-logo.jpg" alt="Falcon Skating Club logo"><br>
+  <b>FALCON SKATING CLUB</b><br>
+  Strike Fast. Glide Fearless. Coach led skating sessions. KES 1,500 per session.
 </footer>
 
 <script>
-  // EDIT: put your WhatsApp number here, start with 254, no plus sign, no spaces
-  const WHATSAPP_NUMBER = "2547XXXXXXXX";
+  const WHATSAPP_NUMBER = "254758605854";
   document.getElementById("bookingForm").addEventListener("submit", function(e) {
     e.preventDefault();
     const name = document.getElementById("name").value;
     const level = document.getElementById("level").value;
     const day = document.getElementById("day").value;
-    const text = "Hello Skate City, I want to book a skating session.%0A" +
+    const text = "Hello Falcon Skating Club, I want to book a skating session.%0A" +
       "Name: " + encodeURIComponent(name) + "%0A" +
       "Level: " + encodeURIComponent(level) + "%0A" +
       "Day: " + encodeURIComponent(day) + "%0A" +
